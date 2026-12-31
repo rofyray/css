@@ -1,0 +1,14 @@
+# Installed by linux/install.sh as ~/.config/systemd/user/css.service, with FOLDER filled in.
+[Unit]
+Description=CSS, one sound on every speaker
+After=pipewire.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+
+[Service]
+WorkingDirectory=FOLDER
+ExecStart=/usr/local/bin/css run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

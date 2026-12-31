@@ -21,6 +21,10 @@ macOS asks for step 3 because CSS isn't notarized, which takes a paid Apple deve
 
 There is nothing else to install. The app carries its own AirPlay receiver and its own Python.
 
+### No Mac?
+
+A Raspberry Pi 5 can do the same job. That version is new and [hasn't run on a real Pi yet](linux/README.md), so expect rough edges.
+
 ## Set up your speakers
 
 **Bluetooth speakers.** Connect each one to the Mac in **System Settings > Bluetooth**. They then appear in CSS by themselves.

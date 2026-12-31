@@ -1,0 +1,2 @@
+numpy==2.6.0
+dbus-fast==5.2.0
