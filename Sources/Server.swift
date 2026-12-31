@@ -72,6 +72,12 @@ final class ControlServer {
             send(connection, 200, "text/html; charset=utf-8", Data(controlPage.utf8))
             return
         }
+        // The browser tab and the iPhone's Home Screen ask for this without the key.
+        if method == "GET", path == "/icon.png",
+           let icon = Bundle.main.url(forResource: "phone-icon", withExtension: "png"), let data = try? Data(contentsOf: icon) {
+            send(connection, 200, "image/png", data)
+            return
+        }
         guard path.hasPrefix("/api/") else { json(connection, 404, ["error": "Not found"]); return }
         guard headers["x-key"] == key else {
             json(connection, 403, ["error": "Open the link from the CSS menu on the Mac"])

@@ -3,7 +3,9 @@ Here it is taken out of that file and reworded where it speaks of a Mac."""
 
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parents[2] / "Sources" / "Page.swift"
+REPOSITORY = Path(__file__).resolve().parents[2]
+SOURCE = REPOSITORY / "Sources" / "Page.swift"
+ICON = REPOSITORY / "Art" / "phone-icon.png"
 
 CHANGES = [
     ("Connecting to your Mac", "Connecting to your Pi"),
@@ -20,7 +22,6 @@ CHANGES = [
     # The Pi has no sound of its own to share, so that button goes.
     ('<button class="pill" id="play">Mac sound</button>', '<button id="play" hidden></button>'),
     ("grid-template-columns:1fr 1fr 1fr 50px", "grid-template-columns:1fr 1fr 50px"),
-    ("'Playing Mac sound on '", "'Playing on '"),
     ("'Your Mac is using '+st.bluetoothMic+' as its microphone, which lowers its sound quality. "
      "On the Mac, go to System Settings, Sound, Input and pick another microphone.'", "''"),
 ]

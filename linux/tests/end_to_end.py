@@ -118,6 +118,8 @@ def main():
             passed("a wrong key is refused", False)
         except urllib.error.HTTPError as refusal:
             passed("a wrong key is refused", refusal.code == 403)
+        with urllib.request.urlopen("http://127.0.0.1:8787/icon.png", timeout=10) as icon:
+            passed("the page's icon needs no key", icon.read(4) == b"\x89PNG")
 
         for uid in ("near", "far"):
             call("speaker", {"uid": uid, "enabled": True, "volume": 0.9})

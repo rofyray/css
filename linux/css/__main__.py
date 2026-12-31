@@ -32,14 +32,14 @@ def show_link():
 
 def run():
     from .engine import Engine
-    from .page import control_page
+    from .page import ICON, control_page
     from .server import Server
 
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
     store = Store()
     engine = Engine(store)
     try:
-        server = Server(engine, access_key(store), control_page())
+        server = Server(engine, access_key(store), control_page(), ICON.read_bytes())
         signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=server.shutdown).start())
         server.serve_forever()
     except KeyboardInterrupt:

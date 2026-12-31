@@ -37,8 +37,8 @@ class Server(ThreadingHTTPServer):
     MOST_CONNECTIONS = 32
     LONGEST_CONNECTION = 15  # seconds
 
-    def __init__(self, engine, key, page, port=PORT):
-        self.engine, self.key, self.page = engine, key, page.encode()
+    def __init__(self, engine, key, page, icon, port=PORT):
+        self.engine, self.key, self.page, self.icon = engine, key, page.encode(), icon
         self.places = threading.BoundedSemaphore(self.MOST_CONNECTIONS)
         super().__init__(("", port), Handler)
 
@@ -73,6 +73,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             self.reply(200, "text/html; charset=utf-8", self.server.page)
+        elif self.path == "/icon.png":  # browsers ask for this without the key
+            self.reply(200, "image/png", self.server.icon)
         elif self.path != "/api/state":
             self.json(404, {"error": "Not found"})
         elif self.allowed():

@@ -12,7 +12,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         server = ControlServer(engine: engine) { [weak self] reason in self?.reportServerFailure(reason) }
 
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "hifispeaker.2.fill", accessibilityDescription: "CSS")
+        // A template image, so macOS draws it dark or light to suit the menu bar.
+        let mark = Bundle.main.url(forResource: "mark", withExtension: "svg").flatMap(NSImage.init(contentsOf:))
+            ?? NSImage(systemSymbolName: "hifispeaker.2.fill", accessibilityDescription: nil)
+        mark?.isTemplate = true
+        mark?.size = NSSize(width: 18, height: 18)
+        mark?.accessibilityDescription = "CSS"
+        item.button?.image = mark
         let menu = NSMenu()
         menu.addItem(withTitle: "Open controls", action: #selector(openControls), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Control from iPhone", action: #selector(showPhoneCode), keyEquivalent: "").target = self
