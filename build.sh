@@ -5,7 +5,7 @@
 # Needs Xcode and uv (https://docs.astral.sh/uv/).
 set -e
 cd "${0:A:h}"
-VERSION="${VERSION:-0.1.0}"
+VERSION="${VERSION:-0.2.0}"
 APP="build/CSS.app"
 RESOURCES="$APP/Contents/Resources"
 rm -rf "$APP"
@@ -19,6 +19,7 @@ cat > "$APP/Contents/Info.plist" <<P
 <key>CFBundleName</key><string>CSS</string>
 <key>CFBundleDisplayName</key><string>CSS</string>
 <key>CFBundleExecutable</key><string>CSS</string>
+<key>CFBundleIconFile</key><string>CSS</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
 <key>CFBundleVersion</key><string>$VERSION</string>
@@ -29,6 +30,19 @@ cat > "$APP/Contents/Info.plist" <<P
 <key>NSLocalNetworkUsageDescription</key><string>CSS finds and plays to AirPlay speakers on your Wi-Fi, and lets your iPhone control it.</string>
 </dict></plist>
 P
+
+# The app icon in every size macOS asks for, the menu bar icon and the iPhone's Home Screen icon.
+ICONS="build/CSS.iconset"
+rm -rf "$ICONS"
+mkdir "$ICONS"
+for size in 16 32 128 256 512; do
+  sips -z $size $size Art/icon.png --out "$ICONS/icon_${size}x$size.png" >/dev/null
+  sips -z $((size * 2)) $((size * 2)) Art/icon.png --out "$ICONS/icon_${size}x$size@2x.png" >/dev/null
+done
+iconutil -c icns "$ICONS" -o "$RESOURCES/CSS.icns"
+rm -rf "$ICONS"
+cp Art/mark.svg Art/phone-icon.png "$RESOURCES/"
+
 cp LICENSE "$RESOURCES/Licenses/CSS.txt"
 cp THIRD_PARTY_NOTICES.md licenses/Figtree.txt "$RESOURCES/Licenses/"
 

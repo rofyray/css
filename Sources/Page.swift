@@ -6,15 +6,16 @@ let controlPage = #"""
 <meta name="theme-color" content="#f7e3e6" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#1c0812" media="(prefers-color-scheme:dark)">
 <title>CSS</title>
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
 <style>
 :root{color-scheme:light dark;--ink:#35101f;--berry:#c2184f;--deep:#a50f3f;--bright:#e8447a;--foam:#f58aac;--solid:#35101f;--onsolid:#fff;
 --bg:#f7e3e6;--w1:#f4b9c4;--w2:#ee94a9;--w3:#e77692;
 --glass:linear-gradient(150deg,#ffffff9e,#ffffff42 60%,#ffffff6b);--rim:inset 1px 1.5px 0 #ffffffe6,inset -1px -1px 0 #ffffff8c;--drop:0 16px 36px -14px #6b1a3859;
---pill:#ffffffa6;--pillrim:inset 0 1px 0 #fff,0 6px 16px -6px #6b1a3859;--well:#35101f14;--picked:#fffffff2;--off:#35101f33;--focus:#35101f;--go:#15803d;--wait:#c26500;--halt:#d42020}
+--pill:#ffffffa6;--pillrim:inset 0 1px 0 #fff,0 6px 16px -6px #6b1a3859;--well:#35101f14;--picked:#fffffff2;--off:#35101f33;--focus:#35101f;--go:#15803d;--wait:#c26500;--halt:#d42020;--ink1:#2a2d8b;--ink2:#3e9ffd}
 @media(prefers-color-scheme:dark){:root{--ink:#fdeaf0;--berry:#d42a62;--deep:#9c123f;--bright:#f0608f;--foam:#ff9dbb;--solid:#fdeaf0;--onsolid:#35101f;
 --bg:#1c0812;--w1:#2d0d1c;--w2:#431229;--w3:#5a1735;
 --glass:linear-gradient(150deg,#ffffff2b,#ffffff0f 60%,#ffffff1f);--rim:inset 1px 1.5px 0 #ffffff66,inset -1px -1px 0 #ffffff24;--drop:0 18px 38px -14px #000000b3;
---pill:#ffffff1f;--pillrim:inset 0 1px 0 #ffffff47,0 6px 16px -6px #00000080;--well:#00000040;--picked:#ffffff38;--off:#ffffff33;--focus:#fdeaf0;--go:#4ade80;--wait:#fbbf24;--halt:#ff6b5e}}
+--pill:#ffffff1f;--pillrim:inset 0 1px 0 #ffffff47,0 6px 16px -6px #00000080;--well:#00000040;--picked:#ffffff38;--off:#ffffff33;--focus:#fdeaf0;--go:#4ade80;--wait:#fbbf24;--halt:#ff6b5e;--ink1:#fff;--ink2:#7fe7ff}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 #sea{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
@@ -30,10 +31,10 @@ button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button[aria-pressed=true].pill{background:var(--solid);color:var(--onsolid)}
 .panel{border-radius:34px;padding:18px 16px 16px;margin-top:14px}.panel h2,.panel>p{margin-left:6px;margin-right:6px}
 .say{margin:12px 6px 0;font-size:15px}.warn{border-radius:26px;padding:14px 18px;margin-top:14px;font-size:15px;font-weight:500}
-#name{display:flex;align-items:center;gap:10px}#rings{flex:none;color:var(--wait)}#rings circle{fill:none;stroke:currentColor;stroke-width:2.4;opacity:.25;transition:opacity .4s}#rings .dot{fill:currentColor;stroke:none;opacity:1}
-#rings[data-is=play]{color:var(--go)}[data-is=play] .in{opacity:calc(.65 + .35*var(--lv,0))!important}[data-is=play] .out{opacity:calc(.4 + .6*var(--lv,0))!important}
-[data-is=wait] .in{opacity:1!important;transform-origin:center;animation:breathe .9s ease-in-out infinite alternate}@keyframes breathe{to{transform:scale(1.3)}}
-#rings[data-is=stop],#rings[data-is=lost]{color:var(--halt)}[data-is=lost] .out{opacity:1!important;stroke-dasharray:6 5}[data-is=lost] .dot,[data-is=lost] .in{opacity:0!important}
+#head{display:flex;gap:12px;align-items:center}#name{display:flex;align-items:center;gap:10px}
+#mark{flex:none;color:var(--wait)}#mark path{fill:none;stroke:url(#ink);stroke-width:2.8;stroke-linecap:round}#mark g{fill:url(#ink);transition:opacity .4s}#mark>circle{fill:currentColor}#ink stop{stop-color:var(--ink1)}#ink stop+stop{stop-color:var(--ink2)}
+#mark[data-is=play]{color:var(--go)}#mark[data-is=play] g{opacity:calc(.6 + .4*var(--lv,0))}#mark[data-is=wait] g{animation:breathe .9s ease-in-out infinite alternate}@keyframes breathe{from{opacity:.4}}
+#mark[data-is=stop],#mark[data-is=lost]{color:var(--halt)}#mark[data-is=stop] g{opacity:.38}#mark[data-is=lost] g{opacity:.6}#mark[data-is=lost] path{stroke-dasharray:3 4.4;stroke-linecap:butt}#mark[data-is=lost]>circle{fill:none;stroke:currentColor;stroke-width:1.6}
 #status{min-width:0;font-size:13px;line-height:1.25}#status b{display:block;font-size:14px;font-weight:650}
 #list{display:flex;gap:6px;margin:4px -16px 0;padding:14px 16px 10px;overflow-x:auto;scrollbar-width:none;justify-content:safe space-around}#list::-webkit-scrollbar{display:none}
 .unit{display:flex;flex-direction:column;align-items:center;gap:10px;flex:0 0 84px}
@@ -71,7 +72,8 @@ output{flex:1;min-width:0;text-align:center;font-size:15px;font-weight:600;white
 <svg id="sea" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="none"><path style="fill:var(--w1)" d="M0 330C80 270 130 380 215 330S330 260 390 320V844H0Z"/><path style="fill:var(--w2)" d="M0 520C90 460 150 570 240 515S340 470 390 505V844H0Z"/><path style="fill:var(--w3)" d="M0 700C70 650 170 750 250 700S350 660 390 690V844H0Z"/></svg>
 <main>
 <div id="home">
-<div class="row"><div class="grow"><div id="name"><h1 id="title" tabindex="-1">CSS</h1><svg id="rings" data-is="wait" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle class="out" cx="16" cy="16" r="14"/><circle class="in" cx="16" cy="16" r="9"/><circle class="dot" cx="16" cy="16" r="4.5"/></svg><p id="status" role="status"><b>Connecting to your Mac</b></p></div><p class="small">Cee Surround System</p></div>
+<div class="row"><div class="grow" id="head"><svg id="mark" data-is="wait" width="45" height="48" viewBox="-23.4 -23.4 43.8 46.8" aria-hidden="true"><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-9.75" y1="9.75" x2="15.25" y2="-15.25"><stop/><stop offset="1"/></linearGradient><g><path d="M15.1-16A22 22 0 1 0 15.1 16M10.7-11.6A15.8 15.8 0 1 0 10.7 11.6M6.6-6.8A9.5 9.5 0 1 0 6.6 6.8"/><circle cx="18.4" cy="-12" r="1.5"/><circle cx="18.4" cy="12" r="1.5"/><circle cx="13.8" cy="-8" r="1.5"/><circle cx="13.8" cy="8" r="1.5"/></g><circle r="4.2"/></svg>
+<div class="grow"><div id="name"><h1 id="title" tabindex="-1">CSS</h1><p id="status" role="status"><b>Connecting to your Mac</b></p></div><p class="small">Cee Surround System</p></div></div>
 <button class="round glass" id="open" aria-label="Add an AirPlay speaker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <p class="warn glass" id="trouble" role="alert" hidden></p>
 <div id="speakers"><div id="list"></div><div id="side">
@@ -104,8 +106,8 @@ async function api(path,body){
   try{r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'X-Key':key},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(8000)});j=await r.json()}
   catch(e){throw Error("Can't reach your Mac. Check that it's awake and on the same Wi-Fi.")}
   if(!r.ok)throw Error(j.error);return j}
-// The rings and the short label beside the name. The label and the number of rings tell the states apart without the colour.
-function status(is,what,more=''){$('rings').dataset.is=is;if($('status').textContent!==what+more)$('status').replaceChildren(el('b',{textContent:what}),more)}
+// The logo is the status light: its centre takes the colour, and the label says the same in words.
+function status(is,what,more=''){$('mark').dataset.is=is;if($('status').textContent!==what+more)$('status').replaceChildren(el('b',{textContent:what}),more)}
 // An error from a tap stays for ms, whatever the next polls bring, so it can be read.
 function say(t,ms=0){troubleUntil=Date.now()+ms;if($('trouble').textContent!==t)$('trouble').textContent=t;$('trouble').hidden=false;if(!$('add').hidden)$('netsay').textContent=t}
 async function send(path,body){busy++;try{const s=await api(path,body);troubleUntil=0;show(s)}catch(e){say(e.message,5000)}finally{busy--}}
@@ -141,7 +143,7 @@ function show(st){
   $('play').ariaPressed=st.mode==='mac';$('test').ariaPressed=st.mode==='test';$('align').ariaPressed=st.mode==='align';
   $('aligned').textContent=st.alignment||'';$('aligned').hidden=!st.alignment;
   const ap=st.airplay||{};$('phone').hidden=!ap.ready;$('phone').textContent=ap.receiving?'Your iPhone is playing through '+ap.name+'.':'To play from your iPhone, pick '+ap.name+' in its AirPlay list.';
-  $('rings').style.setProperty('--lv',Math.min(1,Math.sqrt(st.level)));
+  $('mark').style.setProperty('--lv',Math.min(1,Math.sqrt(st.level)));
   const notes=[];if(st.problem)notes.push(st.problem);
   else if(st.bluetoothMic)notes.push('Your Mac is using '+st.bluetoothMic+' as its microphone, which lowers its sound quality. On the Mac, go to System Settings, Sound, Input and pick another microphone.');
   for(const s of st.speakers)if(s.problem)notes.push(s.name+': '+s.problem);

@@ -1,4 +1,9 @@
-# CSS: Cee Surround System
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+    <img src="docs/logo.png" alt="CSS: Cee Surround System" width="380">
+  </picture>
+</h1>
 
 CSS plays your music on every speaker in the house at the same time, whatever brand they are. It is a small Mac app that sends one source to your Bluetooth speakers, your Apple TV and your Mac's own speakers, and holds each one back just enough that you hear them together.
 
@@ -15,7 +20,7 @@ You need a Mac with Apple silicon (M1 or later) and macOS 15 or later.
 1. Open `CSS.dmg` and drag **CSS** onto **Applications**.
 2. Open CSS from Applications. macOS says that it can't verify the app. Click **Done**.
 3. Open **System Settings > Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to the message about CSS. Confirm with your password. The button stays for about an hour after step 2.
-4. Look for the speaker icon in the menu bar at the top of the screen. CSS has no window or Dock icon of its own.
+4. Look for the CSS icon, three open rings around a dot, in the menu bar at the top of the screen. CSS has no window or Dock icon of its own.
 
 macOS asks for step 3 because CSS isn't notarized, which takes a paid Apple developer account. You do it once per download. If you would rather not trust a download, [build it yourself](#build-it-yourself).
 
@@ -121,6 +126,7 @@ One clock fills a shared timeline with sound. Each speaker reads from that timel
 | `Sources/AirPlay.swift` | Receiving music from an iPhone, through Shairport Sync |
 | `Sources/Network.swift`, `Sender/` | Playing to AirPlay speakers, through pyatv |
 | `Sources/Server.swift`, `Sources/Page.swift` | The control page and its small web server |
+| `Art/` | The app icon, the menu bar icon and the iPhone's Home Screen icon |
 
 ## License
 
