@@ -28,6 +28,10 @@ CPython 3.12.13 (PSF license) comes from [python-build-standalone](https://githu
 | MPL 2.0 | [certifi](https://github.com/certifi/python-certifi) |
 | LGPL 2.1 or later | [zeroconf 0.154.1](https://github.com/python-zeroconf/python-zeroconf/tree/0.154.1) |
 
+## Control page font
+
+The control page uses the Latin letters of [Figtree 2.002](https://github.com/erikdkennedy/figtree), kept inside [`Sources/Page.swift`](Sources/Page.swift). Figtree is under the SIL Open Font License 1.1, in [`licenses/Figtree.txt`](licenses/Figtree.txt).
+
 ## The LGPL libraries
 
 The source code of FFmpeg, libconfig and zeroconf, exactly as used, is attached to every [release](https://github.com/rofyray/css/releases) as `lgpl-sources.tar`.

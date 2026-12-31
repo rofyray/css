@@ -30,7 +30,7 @@ cat > "$APP/Contents/Info.plist" <<P
 </dict></plist>
 P
 cp LICENSE "$RESOURCES/Licenses/CSS.txt"
-cp THIRD_PARTY_NOTICES.md "$RESOURCES/Licenses/"
+cp THIRD_PARTY_NOTICES.md licenses/Figtree.txt "$RESOURCES/Licenses/"
 
 # The AirPlay receiver.
 if [[ -d build/airplay/out ]]; then
